@@ -368,7 +368,7 @@ export default function Home() {
               const rotates = ["-0.8deg", "0.7deg", "-0.5deg", "0.9deg"];
               return (
                 <FadeIn key={category} delay={ci * 70}>
-                  <div style={{ position: "relative", backgroundColor: "#FDFAF2", borderRadius: 4, padding: "1.6rem", boxShadow: "3px 4px 16px rgba(92,74,58,0.08)", border: "1px solid rgba(215,206,147,0.4)", backgroundColor: bgs[ci], transform: `rotate(${rotates[ci]})` }}>
+                  <div style={{ position: "relative", backgroundColor: bgs[ci], borderRadius: 4, padding: "1.6rem", boxShadow: "3px 4px 16px rgba(92,74,58,0.08)", border: "1px solid rgba(215,206,147,0.4)", transform: `rotate(${rotates[ci]})` }}>
                     <Tape color={tapes[ci].color} rotate={tapes[ci].rotate} style={{ top: -9, left: 20 }} />
                     <h3 style={{ fontFamily: "var(--font-playfair), serif", color: "#5C4A3A", fontWeight: 700, marginBottom: "1rem", fontSize: "1.05rem" }}>{category}</h3>
                     <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
@@ -525,7 +525,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer style={{ textAlign: "center", padding: "2rem", color: "rgba(92,74,58,0.35)", fontSize: "0.75rem", borderTop: "1px dashed rgba(215,206,147,0.5)", fontFamily: "var(--font-caveat), cursive", fontSize: "0.95rem" }}>
+      <footer style={{ textAlign: "center", padding: "2rem", color: "rgba(92,74,58,0.35)", borderTop: "1px dashed rgba(215,206,147,0.5)", fontFamily: "var(--font-caveat), cursive", fontSize: "0.95rem" }}>
         © 2025 Adeena Zaib · made with love &amp; Next.js ✦
       </footer>
     </div>
