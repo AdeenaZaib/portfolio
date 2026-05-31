@@ -3,10 +3,11 @@
 :root {
   --olive:   #A3A380;
   --clover:  #D7CE93;
-  --daisy:   #EFEBCE;
+  --daisy:   #F5F2E4;
   --blush:   #D8A48F;
   --peach:   #BB8588;
   --bark:    #5C4A3A;
+  --paper:   #FDFAF2;
 }
 
 @theme inline {
@@ -16,23 +17,64 @@
   --color-blush:  var(--blush);
   --color-peach:  var(--peach);
   --color-bark:   var(--bark);
+  --color-paper:  var(--paper);
 }
 
-* {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 
 body {
-  background-color: var(--daisy);
   color: var(--bark);
-  font-family: 'Georgia', serif;
+  font-family: 'DM Sans', sans-serif;
+  background-color: #FDFBF5;
+  background-image: radial-gradient(circle, rgba(163,163,128,0.28) 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
 }
 
 ::selection {
-  background: var(--blush);
+  background: #D8A48F;
   color: #fff;
+}
+
+/* tape strip utility */
+.tape {
+  position: absolute;
+  width: 56px;
+  height: 18px;
+  background: rgba(215, 206, 147, 0.55);
+  border-radius: 2px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+  top: -9px;
+  z-index: 10;
+}
+
+.tape-tl {
+  position: absolute;
+  width: 48px;
+  height: 16px;
+  background: rgba(216, 164, 143, 0.45);
+  border-radius: 2px;
+  top: -8px;
+  left: 14px;
+  transform: rotate(-3deg);
+  z-index: 10;
+}
+
+.tape-tr {
+  position: absolute;
+  width: 48px;
+  height: 16px;
+  background: rgba(163, 163, 128, 0.4);
+  border-radius: 2px;
+  top: -8px;
+  right: 14px;
+  transform: rotate(3deg);
+  z-index: 10;
+}
+
+/* doodle border */
+.doodle-border {
+  border: 2px dashed rgba(163,163,128,0.45);
+  border-radius: 16px;
 }

@@ -1,60 +1,76 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 
 const NAV_LINKS = ["about", "skills", "projects", "experience", "contact"];
 
 const PROJECTS = [
   {
     name: "Ocular AI",
-    desc: "AI-powered ocular disease detection using fundus images (glaucoma, diabetic retinopathy, myopia), built in collaboration with ophthalmologists.",
+    desc: "AI-powered ocular disease detection using fundus images — glaucoma, diabetic retinopathy, myopia — built with ophthalmologists.",
     tags: ["Computer Vision", "AI", "Healthcare"],
     href: null,
+    rotate: "-rotate-1",
   },
   {
     name: "tiramisu",
     desc: "Full-stack catering management platform with real-time dynamic pricing, event draft workflows, and digital invoicing.",
     tags: ["Next.js", "Spring Boot", "PostgreSQL"],
     href: null,
+    rotate: "rotate-1",
   },
   {
     name: "Automated Clinical Reporting Engine",
-    desc: "PDF generation pipeline using JavaScript and n8n with custom pagination and dynamic HTML/CSS rendering for 30-page medical reports.",
+    desc: "PDF generation pipeline with custom pagination and dynamic HTML/CSS rendering for 30-page medical reports.",
     tags: ["JavaScript", "n8n", "PDF"],
     href: null,
+    rotate: "rotate-0",
   },
   {
     name: "Hybrid Parallel Sequence Alignment",
-    desc: "Optimized Smith-Waterman alignment with inter/intra-sequence parallelism and traceback for optimal alignment reconstruction.",
+    desc: "Optimized Smith-Waterman alignment with inter/intra-sequence parallelism and traceback reconstruction.",
     tags: ["Parallel Computing", "C++", "Algorithms"],
     href: "https://github.com/AdeenaZaib/Hybrid-Parallel-Sequence-Alignment",
+    rotate: "-rotate-1",
   },
   {
     name: "KLT Feature Tracking",
     desc: "GPU-accelerated KLT feature tracking for real-time computer vision using CUDA, OpenACC, and parallel optimization.",
     tags: ["CUDA", "OpenACC", "Computer Vision"],
     href: null,
+    rotate: "rotate-1",
   },
   {
     name: "LPG360",
-    desc: "Web-based LPG Management System automating order management, inventory tracking, billing, and delivery operations.",
+    desc: "Web-based LPG Management System automating order management, inventory tracking, billing, and delivery.",
     tags: ["Full-Stack", "Web", "Business"],
     href: null,
+    rotate: "rotate-0",
   },
 ];
 
 const SKILLS = {
   Languages: ["C++", "C", "C#", "Python", "JavaScript", "Go", "HTML", "CSS"],
   "Frameworks & Libraries": ["React.js", "Next.js", "Node.js", "FastAPI", ".NET", "TensorFlow", "PyTorch", "Pandas"],
-  "Developer Tools": ["Docker", "Git", "Figma", "MongoDB", "PostgreSQL", "Microsoft SQL Server", "Blender"],
-  Specializations: ["Computer Vision", "3D Reconstruction", "Parallel Computing", "Full-Stack Development"],
+  "Developer Tools": ["Docker", "Git", "Figma", "MongoDB", "PostgreSQL", "SQL Server", "Blender"],
+  Specializations: ["Computer Vision", "3D Reconstruction", "Parallel Computing", "Full-Stack Dev"],
 };
 
-const TAG_COLORS = [
-  "bg-[#A3A380]/20 text-[#5C4A3A]",
-  "bg-[#D7CE93]/60 text-[#5C4A3A]",
-  "bg-[#D8A48F]/30 text-[#5C4A3A]",
-  "bg-[#BB8588]/20 text-[#5C4A3A]",
+const TAG_BG = [
+  "bg-[#A3A380]/25 text-[#5C4A3A]",
+  "bg-[#D7CE93]/70 text-[#5C4A3A]",
+  "bg-[#D8A48F]/35 text-[#5C4A3A]",
+  "bg-[#BB8588]/25 text-[#5C4A3A]",
+];
+
+// Sticker dots scattered decoratively
+const DOTS = [
+  { top: "12%", left: "6%",  size: 8,  color: "#D8A48F", opacity: 0.5 },
+  { top: "18%", right: "8%", size: 6,  color: "#A3A380", opacity: 0.4 },
+  { top: "55%", left: "3%",  size: 10, color: "#D7CE93", opacity: 0.6 },
+  { top: "72%", right: "5%", size: 7,  color: "#BB8588", opacity: 0.4 },
+  { top: "88%", left: "9%",  size: 5,  color: "#A3A380", opacity: 0.35 },
 ];
 
 function useFadeIn() {
@@ -65,7 +81,7 @@ function useFadeIn() {
     if (!el) return;
     const obs = new IntersectionObserver(
       ([entry]) => { if (entry.isIntersecting) { setVisible(true); obs.disconnect(); } },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     obs.observe(el);
     return () => obs.disconnect();
@@ -81,12 +97,45 @@ function FadeIn({ children, delay = 0, className = "" }: { children: React.React
       className={className}
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible ? "translateY(0)" : "translateY(22px)",
-        transition: `opacity 0.65s ease ${delay}ms, transform 0.65s ease ${delay}ms`,
+        transform: visible ? "translateY(0)" : "translateY(20px)",
+        transition: `opacity 0.6s ease ${delay}ms, transform 0.6s ease ${delay}ms`,
       }}
     >
       {children}
     </div>
+  );
+}
+
+/* ─── Scrapbook section label ─── */
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="flex items-center gap-3 mb-10">
+      <span
+        style={{ fontFamily: "var(--font-caveat), cursive", fontSize: "1.6rem", color: "#BB8588" }}
+      >
+        {children}
+      </span>
+      <div className="flex-1 border-b-2 border-dashed border-[#D7CE93]" />
+      <span style={{ color: "#D7CE93", fontSize: "1.1rem" }}>✦</span>
+    </div>
+  );
+}
+
+/* ─── Tape strip component ─── */
+function Tape({ color = "rgba(215,206,147,0.6)", rotate = "-2deg", style = {} }: { color?: string; rotate?: string; style?: React.CSSProperties }) {
+  return (
+    <div
+      style={{
+        position: "absolute",
+        width: 52,
+        height: 16,
+        backgroundColor: color,
+        borderRadius: 3,
+        transform: `rotate(${rotate})`,
+        zIndex: 10,
+        ...style,
+      }}
+    />
   );
 }
 
@@ -96,7 +145,7 @@ export default function Home() {
   const [heroVisible, setHeroVisible] = useState(false);
 
   useEffect(() => {
-    const t = setTimeout(() => setHeroVisible(true), 80);
+    const t = setTimeout(() => setHeroVisible(true), 100);
     return () => clearTimeout(t);
   }, []);
 
@@ -117,18 +166,35 @@ export default function Home() {
   }, []);
 
   return (
-    <div style={{ fontFamily: "var(--font-dm-sans), sans-serif" }}>
+    <div style={{ fontFamily: "var(--font-dm-sans), sans-serif", position: "relative" }}>
 
-      {/* Nav */}
+      {/* Scattered dots */}
+      {DOTS.map((d, i) => (
+        <div
+          key={i}
+          style={{
+            position: "fixed",
+            top: d.top,
+            left: "left" in d ? d.left : undefined,
+            right: "right" in d ? (d as { right: string }).right : undefined,
+            width: d.size,
+            height: d.size,
+            borderRadius: "50%",
+            backgroundColor: d.color,
+            opacity: d.opacity,
+            pointerEvents: "none",
+            zIndex: 0,
+          }}
+        />
+      ))}
+
+      {/* ── Nav ── */}
       <nav
-        className="fixed top-0 left-0 right-0 z-50 border-b border-[#D7CE93]"
-        style={{ backgroundColor: "rgba(239,235,206,0.82)", backdropFilter: "blur(14px)" }}
+        className="fixed top-0 left-0 right-0 z-50 border-b border-[#D7CE93]/60"
+        style={{ backgroundColor: "rgba(247,244,235,0.88)", backdropFilter: "blur(16px)" }}
       >
         <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
-          <span
-            style={{ fontFamily: "var(--font-playfair), serif" }}
-            className="text-[#5C4A3A] font-bold text-lg tracking-wide"
-          >
+          <span style={{ fontFamily: "var(--font-caveat), cursive", fontSize: "1.45rem", color: "#5C4A3A", letterSpacing: "0.02em" }}>
             adeena.
           </span>
           <ul className="hidden md:flex gap-8">
@@ -136,205 +202,218 @@ export default function Home() {
               <li key={link}>
                 <a
                   href={`#${link}`}
-                  className="relative text-sm capitalize transition-colors duration-200"
-                  style={{ color: activeSection === link ? "#BB8588" : "rgba(92,74,58,0.65)" }}
+                  style={{ fontFamily: "var(--font-dm-sans), sans-serif", fontSize: "0.82rem", textTransform: "capitalize", position: "relative", color: activeSection === link ? "#BB8588" : "rgba(92,74,58,0.6)", transition: "color 0.2s" }}
                 >
                   {link}
-                  <span
-                    className="absolute -bottom-0.5 left-0 h-px bg-[#BB8588] transition-all duration-300"
-                    style={{ width: activeSection === link ? "100%" : "0%" }}
-                  />
+                  <span style={{ position: "absolute", bottom: -2, left: 0, height: 2, borderRadius: 4, backgroundColor: "#BB8588", width: activeSection === link ? "100%" : "0%", transition: "width 0.3s ease" }} />
                 </a>
               </li>
             ))}
           </ul>
-          <button
-            className="md:hidden text-[#5C4A3A]"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-          >
-            <span className="text-lg">{menuOpen ? "✕" : "☰"}</span>
+          <button className="md:hidden text-[#5C4A3A]" onClick={() => setMenuOpen(!menuOpen)}>
+            {menuOpen ? "✕" : "☰"}
           </button>
         </div>
         {menuOpen && (
-          <div className="md:hidden bg-[#EFEBCE] border-t border-[#D7CE93] px-6 py-4 flex flex-col gap-4">
+          <div className="md:hidden border-t border-[#D7CE93]/50 px-6 py-4 flex flex-col gap-4" style={{ backgroundColor: "#F7F4EB" }}>
             {NAV_LINKS.map((link) => (
-              <a
-                key={link}
-                href={`#${link}`}
-                onClick={() => setMenuOpen(false)}
-                className="capitalize text-[#5C4A3A] text-sm"
-              >
-                {link}
-              </a>
+              <a key={link} href={`#${link}`} onClick={() => setMenuOpen(false)} className="capitalize text-sm text-[#5C4A3A]">{link}</a>
             ))}
           </div>
         )}
       </nav>
 
-      {/* Hero */}
-      <header className="min-h-screen flex flex-col justify-center items-center text-center px-6 pt-14 bg-[#EFEBCE]">
-        <div
-          style={{
-            opacity: heroVisible ? 1 : 0,
-            transform: heroVisible ? "translateY(0)" : "translateY(30px)",
-            transition: "opacity 0.8s ease, transform 0.8s ease",
-          }}
-        >
-          <div className="w-16 h-px bg-[#D8A48F] mx-auto mb-10" />
-          <p className="text-[#A3A380] text-xs uppercase tracking-[0.3em] mb-4">
-            Computer Science Student
-          </p>
-          <h1
-            style={{ fontFamily: "var(--font-playfair), serif", transition: "opacity 1s ease 0.15s, transform 1s ease 0.15s", opacity: heroVisible ? 1 : 0, transform: heroVisible ? "translateY(0)" : "translateY(20px)" }}
-            className="text-6xl md:text-8xl font-bold text-[#5C4A3A] leading-tight mb-6"
-          >
-            Adeena Zaib
-          </h1>
-          <p
-            className="text-[#5C4A3A]/65 text-lg max-w-md leading-relaxed mb-10 mx-auto"
-            style={{ transition: "opacity 1s ease 0.3s, transform 1s ease 0.3s", opacity: heroVisible ? 1 : 0, transform: heroVisible ? "translateY(0)" : "translateY(20px)" }}
-          >
-            Building things at the intersection of{" "}
-            <span className="text-[#BB8588]">computer vision</span>,{" "}
-            <span className="text-[#A3A380]">parallel computing</span>, and{" "}
-            <span className="text-[#D8A48F]">full-stack development</span>.
-          </p>
+      {/* ── Doodle circles (fixed, behind everything) ── */}
+      <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 0, overflow: "hidden" }}>
+        <div style={{ position: "absolute", width: 380, height: 380, borderRadius: "50%", border: "2.5px dashed rgba(163,163,128,0.35)", top: "8%", right: "-60px" }} />
+        <div style={{ position: "absolute", width: 180, height: 180, borderRadius: "50%", border: "2px dashed rgba(216,164,143,0.38)", top: "18%", right: "60px" }} />
+        <div style={{ position: "absolute", width: 260, height: 260, borderRadius: "50%", border: "2px dashed rgba(187,133,136,0.28)", bottom: "20%", left: "-60px" }} />
+        <div style={{ position: "absolute", width: 120, height: 120, borderRadius: "50%", border: "2px dashed rgba(215,206,147,0.5)", bottom: "35%", left: "60px" }} />
+        <div style={{ position: "absolute", width: 200, height: 200, borderRadius: "50%", border: "2px dashed rgba(163,163,128,0.25)", top: "55%", right: "5%" }} />
+      </div>
+
+      {/* ── Hero ── */}
+      <header className="min-h-screen flex items-center justify-center px-6 pt-14 relative overflow-hidden">
+
+        <div className="max-w-5xl w-full mx-auto grid md:grid-cols-2 gap-10 items-center">
+          {/* Text side */}
           <div
-            className="flex gap-4 flex-wrap justify-center"
-            style={{ transition: "opacity 1s ease 0.45s, transform 1s ease 0.45s", opacity: heroVisible ? 1 : 0, transform: heroVisible ? "translateY(0)" : "translateY(20px)" }}
+            style={{
+              opacity: heroVisible ? 1 : 0,
+              transform: heroVisible ? "translateY(0)" : "translateY(28px)",
+              transition: "opacity 0.9s ease, transform 0.9s ease",
+            }}
           >
-            <a
-              href="mailto:adeenazaib42@gmail.com"
-              className="px-7 py-2.5 rounded-full text-white text-sm transition-all duration-300 hover:scale-105 hover:shadow-md"
-              style={{ backgroundColor: "#BB8588" }}
-              onMouseEnter={e => (e.currentTarget.style.backgroundColor = "#A3A380")}
-              onMouseLeave={e => (e.currentTarget.style.backgroundColor = "#BB8588")}
-            >
-              Get in touch
-            </a>
-            <a
-              href="https://github.com/AdeenaZaib"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="px-7 py-2.5 rounded-full border border-[#A3A380] text-[#5C4A3A] text-sm transition-all duration-300 hover:scale-105 hover:bg-[#D7CE93]/40"
-            >
-              GitHub
-            </a>
+            <div style={{ fontFamily: "var(--font-caveat), cursive", color: "#A3A380", fontSize: "1.1rem", letterSpacing: "0.08em", marginBottom: "0.5rem" }}>
+              cs student &amp; builder ✦
+            </div>
+            <h1 style={{ fontFamily: "var(--font-playfair), serif", fontSize: "clamp(3rem, 8vw, 5.5rem)", fontWeight: 700, color: "#5C4A3A", lineHeight: 1.1, marginBottom: "1.25rem" }}>
+              Adeena<br />Zaib
+            </h1>
+            <p style={{ color: "rgba(92,74,58,0.68)", fontSize: "1rem", lineHeight: 1.75, maxWidth: 380, marginBottom: "2rem" }}>
+              Building things at the intersection of{" "}
+              <span style={{ color: "#BB8588", fontWeight: 600 }}>computer vision</span>,{" "}
+              <span style={{ color: "#A3A380", fontWeight: 600 }}>parallel computing</span>, and{" "}
+              <span style={{ color: "#D8A48F", fontWeight: 600 }}>full-stack development</span>.
+            </p>
+            <div className="flex gap-3 flex-wrap">
+              <a
+                href="mailto:adeenazaib42@gmail.com"
+                style={{ backgroundColor: "#BB8588", color: "#fff", padding: "0.6rem 1.6rem", borderRadius: 999, fontSize: "0.85rem", transition: "all 0.25s", display: "inline-block" }}
+                onMouseEnter={e => { e.currentTarget.style.backgroundColor = "#A3A380"; e.currentTarget.style.transform = "scale(1.04)"; }}
+                onMouseLeave={e => { e.currentTarget.style.backgroundColor = "#BB8588"; e.currentTarget.style.transform = "scale(1)"; }}
+              >
+                get in touch
+              </a>
+              <a
+                href="https://github.com/AdeenaZaib"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ border: "1.5px solid #A3A380", color: "#5C4A3A", padding: "0.6rem 1.6rem", borderRadius: 999, fontSize: "0.85rem", transition: "all 0.25s", display: "inline-block" }}
+                onMouseEnter={e => { e.currentTarget.style.backgroundColor = "rgba(215,206,147,0.35)"; e.currentTarget.style.transform = "scale(1.04)"; }}
+                onMouseLeave={e => { e.currentTarget.style.backgroundColor = "transparent"; e.currentTarget.style.transform = "scale(1)"; }}
+              >
+                GitHub
+              </a>
+            </div>
+          </div>
+
+          {/* Miffy polaroid */}
+          <div
+            className="flex justify-center md:justify-end"
+            style={{
+              opacity: heroVisible ? 1 : 0,
+              transform: heroVisible ? "translateY(0) rotate(2deg)" : "translateY(30px) rotate(2deg)",
+              transition: "opacity 0.9s ease 0.2s, transform 0.9s ease 0.2s",
+            }}
+          >
+            <div style={{ position: "relative", display: "inline-block" }}>
+              {/* Tape top */}
+              <Tape color="rgba(215,206,147,0.65)" rotate="-3deg" style={{ top: -10, left: "50%", transform: "translateX(-50%) rotate(-3deg)" }} />
+              {/* Polaroid frame */}
+              <div style={{ backgroundColor: "#EDE7D9", padding: "14px 14px 44px 14px", boxShadow: "0 8px 32px rgba(92,74,58,0.13)", borderRadius: 4, border: "1px solid rgba(215,206,147,0.4)" }}>
+                <Image
+                  src="/miffy.png"
+                  alt="Miffy"
+                  width={220}
+                  height={260}
+                  style={{ display: "block", borderRadius: 2 }}
+                  priority
+                />
+              </div>
+              {/* little star sticker */}
+              <div style={{ position: "absolute", bottom: 12, right: -16, fontSize: "1.4rem", transform: "rotate(15deg)" }}>✦</div>
+            </div>
           </div>
         </div>
       </header>
 
-      <main className="max-w-5xl mx-auto px-6 py-24 space-y-36">
+      {/* ── Main ── */}
+      <main className="max-w-5xl mx-auto px-6 py-20 space-y-32 relative" style={{ zIndex: 1 }}>
 
-        {/* About */}
+        {/* ── About ── */}
         <section id="about">
-          <FadeIn>
-            <SectionLabel>About</SectionLabel>
-          </FadeIn>
-          <div className="grid md:grid-cols-2 gap-12 items-start mt-10">
+          <FadeIn><SectionLabel>about me</SectionLabel></FadeIn>
+          <div className="grid md:grid-cols-2 gap-10 items-start">
             <FadeIn delay={80}>
-              <h2
-                style={{ fontFamily: "var(--font-playfair), serif" }}
-                className="text-4xl text-[#5C4A3A] font-bold mb-5 leading-snug"
-              >
-                Hi, I&apos;m Adeena
-              </h2>
-              <p className="text-[#5C4A3A]/70 leading-relaxed text-[15px] mb-4">
-                I&apos;m a third-year BS Computer Science student at FAST NUCES Islamabad,
-                graduating in 2027. I love building things — whether it&apos;s training
-                a model to detect eye diseases, writing GPU kernels for real-time
-                vision, or shipping full-stack apps with clean UIs.
-              </p>
-              <p className="text-[#5C4A3A]/70 leading-relaxed text-[15px]">
-                Outside of code, I enjoy design, problem solving, and finding the
-                most elegant solution to an annoying problem.
-              </p>
+              {/* sticky-note style card */}
+              <div style={{ position: "relative", backgroundColor: "#F0EBE0", borderRadius: 4, padding: "2rem", boxShadow: "3px 4px 18px rgba(92,74,58,0.09)", border: "1px solid rgba(215,206,147,0.45)" }}>
+                <Tape color="rgba(216,164,143,0.55)" rotate="2deg" style={{ top: -10, left: 28 }} />
+                <h2 style={{ fontFamily: "var(--font-playfair), serif", fontSize: "2rem", color: "#5C4A3A", fontWeight: 700, marginBottom: "1rem" }}>
+                  Hi, I&apos;m Adeena
+                </h2>
+                <p style={{ color: "rgba(92,74,58,0.72)", lineHeight: 1.8, fontSize: "0.92rem", marginBottom: "0.85rem" }}>
+                  Third-year BS Computer Science student at FAST NUCES Islamabad, graduating in 2027. I love building things — training models to detect eye diseases, writing GPU kernels for real-time vision, or shipping full-stack apps with clean UIs.
+                </p>
+                <p style={{ color: "rgba(92,74,58,0.72)", lineHeight: 1.8, fontSize: "0.92rem" }}>
+                  Outside of code I enjoy design, problem solving, and finding the most elegant solution to an annoying problem.
+                </p>
+              </div>
             </FadeIn>
             <FadeIn delay={160}>
-              <div className="space-y-4">
-                {[
-                  ["Education", "FAST NUCES Islamabad — BS CS (2023–2027)"],
-                  ["Previous", "IBA Community College Khairpur — A Levels (3As, 1B) | O Levels (7A*s, 2As)"],
-                  ["Email", "adeenazaib42@gmail.com"],
-                  ["GitHub", "github.com/AdeenaZaib"],
-                  ["LinkedIn", "linkedin.com/AdeenaZaib"],
-                ].map(([label, value]) => (
-                  <div key={label} className="flex gap-3 group">
-                    <span className="text-[#BB8588] text-sm font-semibold w-24 shrink-0 pt-0.5">{label}</span>
-                    <span className="text-[#5C4A3A]/70 text-sm leading-relaxed">{value}</span>
-                  </div>
-                ))}
+              <div style={{ position: "relative", backgroundColor: "#F0EBE0", borderRadius: 4, padding: "2rem", boxShadow: "3px 4px 18px rgba(92,74,58,0.09)", border: "1px solid rgba(215,206,147,0.45)", transform: "rotate(0.6deg)" }}>
+                <Tape color="rgba(163,163,128,0.45)" rotate="-2deg" style={{ top: -10, right: 28 }} />
+                <div style={{ fontFamily: "var(--font-caveat), cursive", color: "#A3A380", fontSize: "1.15rem", marginBottom: "1rem" }}>quick info ✦</div>
+                <div className="space-y-3">
+                  {[
+                    ["Education", "FAST NUCES Islamabad — BS CS (2023–2027)"],
+                    ["Previous", "IBA Community College Khairpur — A Levels (3As, 1B) | O Levels (7A*s, 2As)"],
+                    ["Email", "adeenazaib42@gmail.com"],
+                    ["GitHub", "github.com/AdeenaZaib"],
+                    ["LinkedIn", "linkedin.com/AdeenaZaib"],
+                  ].map(([label, value]) => (
+                    <div key={label} style={{ display: "flex", gap: "0.75rem" }}>
+                      <span style={{ color: "#BB8588", fontSize: "0.8rem", fontWeight: 700, width: 76, flexShrink: 0, paddingTop: 2 }}>{label}</span>
+                      <span style={{ color: "rgba(92,74,58,0.7)", fontSize: "0.83rem", lineHeight: 1.6 }}>{value}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
             </FadeIn>
           </div>
         </section>
 
-        {/* Skills */}
+        {/* ── Skills ── */}
         <section id="skills">
-          <FadeIn>
-            <SectionLabel>Skills</SectionLabel>
-          </FadeIn>
-          <div className="grid sm:grid-cols-2 gap-5 mt-10">
-            {Object.entries(SKILLS).map(([category, items], ci) => (
-              <FadeIn key={category} delay={ci * 80}>
-                <div
-                  className="rounded-2xl p-6 border border-[#D7CE93] h-full transition-shadow duration-300 hover:shadow-sm"
-                  style={{ backgroundColor: ci % 2 === 0 ? "rgba(215,206,147,0.18)" : "rgba(216,164,143,0.10)" }}
-                >
-                  <h3
-                    style={{ fontFamily: "var(--font-playfair), serif" }}
-                    className="text-[#5C4A3A] font-bold mb-4 text-lg"
-                  >
-                    {category}
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
-                    {items.map((skill, i) => (
-                      <span
-                        key={skill}
-                        className={`px-3 py-1 rounded-full text-xs font-medium transition-transform duration-200 hover:scale-105 ${TAG_COLORS[i % TAG_COLORS.length]}`}
-                      >
-                        {skill}
-                      </span>
-                    ))}
+          <FadeIn><SectionLabel>skills</SectionLabel></FadeIn>
+          <div className="grid sm:grid-cols-2 gap-6">
+            {Object.entries(SKILLS).map(([category, items], ci) => {
+              const bgs = ["rgba(215,206,147,0.48)", "rgba(216,164,143,0.35)", "rgba(163,163,128,0.28)", "rgba(187,133,136,0.28)"];
+              const tapes = [
+                { color: "rgba(215,206,147,0.65)", rotate: "-2deg" },
+                { color: "rgba(216,164,143,0.55)", rotate: "2deg" },
+                { color: "rgba(163,163,128,0.45)", rotate: "-1deg" },
+                { color: "rgba(187,133,136,0.4)", rotate: "1.5deg" },
+              ];
+              const rotates = ["-0.8deg", "0.7deg", "-0.5deg", "0.9deg"];
+              return (
+                <FadeIn key={category} delay={ci * 70}>
+                  <div style={{ position: "relative", backgroundColor: "#FDFAF2", borderRadius: 4, padding: "1.6rem", boxShadow: "3px 4px 16px rgba(92,74,58,0.08)", border: "1px solid rgba(215,206,147,0.4)", backgroundColor: bgs[ci], transform: `rotate(${rotates[ci]})` }}>
+                    <Tape color={tapes[ci].color} rotate={tapes[ci].rotate} style={{ top: -9, left: 20 }} />
+                    <h3 style={{ fontFamily: "var(--font-playfair), serif", color: "#5C4A3A", fontWeight: 700, marginBottom: "1rem", fontSize: "1.05rem" }}>{category}</h3>
+                    <div style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+                      {items.map((skill, i) => (
+                        <span key={skill} className={`${TAG_BG[i % TAG_BG.length]}`} style={{ padding: "0.2rem 0.75rem", borderRadius: 999, fontSize: "0.75rem", fontWeight: 500, transition: "transform 0.15s", display: "inline-block", cursor: "default" }}
+                          onMouseEnter={e => (e.currentTarget.style.transform = "scale(1.06)")}
+                          onMouseLeave={e => (e.currentTarget.style.transform = "scale(1)")}
+                        >
+                          {skill}
+                        </span>
+                      ))}
+                    </div>
                   </div>
-                </div>
-              </FadeIn>
-            ))}
+                </FadeIn>
+              );
+            })}
           </div>
         </section>
 
-        {/* Projects */}
+        {/* ── Projects ── */}
         <section id="projects">
-          <FadeIn>
-            <SectionLabel>Projects</SectionLabel>
-          </FadeIn>
-          <div className="grid md:grid-cols-2 gap-5 mt-10">
+          <FadeIn><SectionLabel>projects</SectionLabel></FadeIn>
+          <div className="grid md:grid-cols-2 gap-6">
             {PROJECTS.map((project, i) => {
-              const Card = (
+              const inner = (
                 <div
-                  className="rounded-2xl p-6 border border-[#D7CE93] bg-white/35 transition-all duration-300 hover:bg-white/65 hover:shadow-md hover:-translate-y-0.5 group h-full"
+                  style={{ position: "relative", backgroundColor: "#EDE7D9", borderRadius: 4, padding: "1.6rem", boxShadow: "3px 5px 18px rgba(92,74,58,0.09)", border: "1px solid rgba(215,206,147,0.6)", transition: "transform 0.25s, box-shadow 0.25s", height: "100%" }}
+                  onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.transform = "translateY(-3px) rotate(0deg)"; (e.currentTarget as HTMLDivElement).style.boxShadow = "4px 10px 28px rgba(92,74,58,0.15)"; }}
+                  onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.transform = `rotate(${i % 2 === 0 ? "-0.7deg" : "0.7deg"})`; (e.currentTarget as HTMLDivElement).style.boxShadow = "3px 5px 18px rgba(92,74,58,0.09)"; }}
                 >
-                  <div className="flex items-start justify-between mb-3">
-                    <h3
-                      style={{ fontFamily: "var(--font-playfair), serif" }}
-                      className="text-[#5C4A3A] font-bold text-lg leading-snug"
-                    >
+                  <Tape
+                    color={i % 3 === 0 ? "rgba(215,206,147,0.6)" : i % 3 === 1 ? "rgba(216,164,143,0.5)" : "rgba(163,163,128,0.45)"}
+                    rotate={i % 2 === 0 ? "-2deg" : "2deg"}
+                    style={{ top: -9, left: i % 2 === 0 ? 18 : undefined, right: i % 2 !== 0 ? 18 : undefined }}
+                  />
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: "0.6rem" }}>
+                    <h3 style={{ fontFamily: "var(--font-playfair), serif", color: "#5C4A3A", fontWeight: 700, fontSize: "1.05rem", lineHeight: 1.35 }}>
                       {project.name}
                     </h3>
-                    {project.href && (
-                      <span className="text-[#BB8588] text-base ml-2 shrink-0 opacity-0 group-hover:opacity-100 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
-                        ↗
-                      </span>
-                    )}
+                    {project.href && <span style={{ color: "#BB8588", fontSize: "1rem", flexShrink: 0, marginLeft: 8 }}>↗</span>}
                   </div>
-                  <p className="text-[#5C4A3A]/65 text-sm leading-relaxed mb-4">{project.desc}</p>
-                  <div className="flex flex-wrap gap-2">
+                  <p style={{ color: "rgba(92,74,58,0.65)", fontSize: "0.83rem", lineHeight: 1.7, marginBottom: "0.9rem" }}>{project.desc}</p>
+                  <div style={{ display: "flex", flexWrap: "wrap", gap: "0.35rem" }}>
                     {project.tags.map((tag, ti) => (
-                      <span
-                        key={tag}
-                        className={`px-2.5 py-0.5 rounded-full text-xs font-medium ${TAG_COLORS[(i + ti) % TAG_COLORS.length]}`}
-                      >
+                      <span key={tag} className={TAG_BG[(i + ti) % TAG_BG.length]} style={{ padding: "0.15rem 0.65rem", borderRadius: 999, fontSize: "0.72rem", fontWeight: 500 }}>
                         {tag}
                       </span>
                     ))}
@@ -342,24 +421,22 @@ export default function Home() {
                 </div>
               );
               return (
-                <FadeIn key={project.name} delay={(i % 2) * 100}>
-                  {project.href ? (
-                    <a href={project.href} target="_blank" rel="noopener noreferrer" className="block h-full">
-                      {Card}
-                    </a>
-                  ) : Card}
+                <FadeIn key={project.name} delay={(i % 2) * 90}>
+                  <div style={{ transform: `rotate(${i % 2 === 0 ? "-0.7deg" : "0.7deg"})` }}>
+                    {project.href
+                      ? <a href={project.href} target="_blank" rel="noopener noreferrer" style={{ display: "block", height: "100%" }}>{inner}</a>
+                      : inner}
+                  </div>
                 </FadeIn>
               );
             })}
           </div>
         </section>
 
-        {/* Experience */}
+        {/* ── Experience ── */}
         <section id="experience">
-          <FadeIn>
-            <SectionLabel>Experience</SectionLabel>
-          </FadeIn>
-          <div className="mt-10 space-y-5">
+          <FadeIn><SectionLabel>experience</SectionLabel></FadeIn>
+          <div className="space-y-5">
             {[
               {
                 role: "Computer Vision Intern",
@@ -374,38 +451,31 @@ export default function Home() {
                 role: "Database Systems Teaching Assistant",
                 org: "FAST NUCES Islamabad",
                 period: "2024 – Present",
-                points: [
-                  "Evaluated assignments and provided academic support to students in DBMS.",
-                ],
+                points: ["Evaluated assignments and provided academic support to students in DBMS."],
               },
               {
                 role: "Operating System Lab Demonstrator",
                 org: "FAST NUCES Islamabad",
                 period: "August 2025 – December 2025",
-                points: [
-                  "Guided students in system-level programming (processes, IPC, memory management) and evaluated assignments.",
-                ],
+                points: ["Guided students in system-level programming (processes, IPC, memory management) and evaluated assignments."],
               },
             ].map((exp, i) => (
-              <FadeIn key={exp.role} delay={i * 100}>
-                <div className="flex gap-6 rounded-2xl p-6 border border-[#D7CE93] bg-white/30 transition-all duration-300 hover:bg-white/55 hover:shadow-sm">
-                  <div className="w-[3px] shrink-0 rounded-full bg-gradient-to-b from-[#BB8588] to-[#D7CE93]" />
-                  <div className="min-w-0">
-                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1 mb-1">
-                      <h3
-                        style={{ fontFamily: "var(--font-playfair), serif" }}
-                        className="text-[#5C4A3A] font-bold text-lg"
-                      >
-                        {exp.role}
-                      </h3>
-                      <span className="text-[#BB8588] text-xs font-medium">{exp.period}</span>
+              <FadeIn key={exp.role} delay={i * 90}>
+                <div
+                  style={{ position: "relative", backgroundColor: "#EDE7D9", borderRadius: 4, padding: "1.6rem", boxShadow: "3px 4px 16px rgba(92,74,58,0.08)", border: "1px solid rgba(215,206,147,0.6)", display: "flex", gap: "1.25rem", transform: `rotate(${i % 2 === 0 ? "-0.4deg" : "0.4deg"})` }}
+                >
+                  <Tape color="rgba(187,133,136,0.45)" rotate={i % 2 === 0 ? "-2deg" : "2deg"} style={{ top: -9, left: 22 }} />
+                  <div style={{ width: 3, flexShrink: 0, borderRadius: 99, background: "linear-gradient(to bottom, #BB8588, #D7CE93)" }} />
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "0.5rem 0.75rem", marginBottom: 4 }}>
+                      <h3 style={{ fontFamily: "var(--font-playfair), serif", color: "#5C4A3A", fontWeight: 700, fontSize: "1.05rem" }}>{exp.role}</h3>
+                      <span style={{ color: "#BB8588", fontSize: "0.75rem", fontWeight: 600 }}>{exp.period}</span>
                     </div>
-                    <p className="text-[#A3A380] text-sm mb-3">{exp.org}</p>
-                    <ul className="space-y-1.5">
-                      {exp.points.map((pt) => (
-                        <li key={pt} className="text-[#5C4A3A]/65 text-sm leading-relaxed flex gap-2">
-                          <span className="text-[#D8A48F] shrink-0 mt-1.5">–</span>
-                          {pt}
+                    <p style={{ color: "#A3A380", fontSize: "0.82rem", marginBottom: "0.65rem" }}>{exp.org}</p>
+                    <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "0.4rem" }}>
+                      {exp.points.map(pt => (
+                        <li key={pt} style={{ color: "rgba(92,74,58,0.65)", fontSize: "0.83rem", lineHeight: 1.7, display: "flex", gap: "0.5rem" }}>
+                          <span style={{ color: "#D8A48F", flexShrink: 0, marginTop: 4 }}>–</span>{pt}
                         </li>
                       ))}
                     </ul>
@@ -416,24 +486,22 @@ export default function Home() {
           </div>
         </section>
 
-        {/* Contact */}
+        {/* ── Contact ── */}
         <section id="contact" className="pb-10">
-          <FadeIn>
-            <SectionLabel>Contact</SectionLabel>
-          </FadeIn>
-          <FadeIn delay={100}>
-            <div className="mt-10 rounded-2xl p-12 text-center bg-gradient-to-br from-[#D7CE93]/35 to-[#D8A48F]/15 border border-[#D7CE93]">
-              <h2
-                style={{ fontFamily: "var(--font-playfair), serif" }}
-                className="text-4xl text-[#5C4A3A] font-bold mb-4"
-              >
-                Let&apos;s connect
+          <FadeIn><SectionLabel>let&apos;s connect</SectionLabel></FadeIn>
+          <FadeIn delay={80}>
+            <div style={{ position: "relative", backgroundColor: "#FDFAF2", borderRadius: 4, padding: "3.5rem 2rem", textAlign: "center", boxShadow: "3px 6px 24px rgba(92,74,58,0.1)", border: "1px solid rgba(215,206,147,0.45)", background: "linear-gradient(135deg, rgba(215,206,147,0.45), rgba(216,164,143,0.28))" }}>
+              <Tape color="rgba(215,206,147,0.7)" rotate="-2deg" style={{ top: -10, left: "50%", transform: "translateX(-50%) rotate(-2deg)" }} />
+              <Tape color="rgba(163,163,128,0.5)" rotate="3deg" style={{ top: -10, left: "30%", transform: "translateX(-50%) rotate(3deg)" }} />
+              <Tape color="rgba(216,164,143,0.5)" rotate="-1deg" style={{ top: -10, left: "70%", transform: "translateX(-50%) rotate(-1deg)" }} />
+
+              <h2 style={{ fontFamily: "var(--font-playfair), serif", fontSize: "2.4rem", color: "#5C4A3A", fontWeight: 700, marginBottom: "0.85rem" }}>
+                Say Hello
               </h2>
-              <p className="text-[#5C4A3A]/65 text-sm max-w-sm mx-auto mb-10 leading-relaxed">
-                Open to internships, collaborations, and interesting conversations.
-                Don&apos;t be a stranger.
+              <p style={{ color: "rgba(92,74,58,0.65)", fontSize: "0.88rem", maxWidth: 340, margin: "0 auto 2.25rem", lineHeight: 1.75 }}>
+                Open to internships, collabs, and interesting conversations.
               </p>
-              <div className="flex flex-wrap justify-center gap-3">
+              <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "0.75rem" }}>
                 {[
                   { label: "Email", href: "mailto:adeenazaib42@gmail.com" },
                   { label: "GitHub", href: "https://github.com/AdeenaZaib" },
@@ -444,10 +512,9 @@ export default function Home() {
                     href={href}
                     target={label !== "Email" ? "_blank" : undefined}
                     rel="noopener noreferrer"
-                    className="px-7 py-2.5 rounded-full text-white text-sm transition-all duration-300 hover:scale-105 hover:shadow-md"
-                    style={{ backgroundColor: "#BB8588" }}
-                    onMouseEnter={e => (e.currentTarget.style.backgroundColor = "#A3A380")}
-                    onMouseLeave={e => (e.currentTarget.style.backgroundColor = "#BB8588")}
+                    style={{ backgroundColor: "#BB8588", color: "#fff", padding: "0.6rem 1.8rem", borderRadius: 999, fontSize: "0.84rem", transition: "all 0.25s", display: "inline-block" }}
+                    onMouseEnter={e => { e.currentTarget.style.backgroundColor = "#A3A380"; e.currentTarget.style.transform = "scale(1.05)"; }}
+                    onMouseLeave={e => { e.currentTarget.style.backgroundColor = "#BB8588"; e.currentTarget.style.transform = "scale(1)"; }}
                   >
                     {label}
                   </a>
@@ -458,20 +525,9 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="text-center py-8 text-[#5C4A3A]/35 text-xs border-t border-[#D7CE93]">
-        © 2025 Adeena Zaib · Built with Next.js & Tailwind
+      <footer style={{ textAlign: "center", padding: "2rem", color: "rgba(92,74,58,0.35)", fontSize: "0.75rem", borderTop: "1px dashed rgba(215,206,147,0.5)", fontFamily: "var(--font-caveat), cursive", fontSize: "0.95rem" }}>
+        © 2025 Adeena Zaib · made with love &amp; Next.js ✦
       </footer>
-    </div>
-  );
-}
-
-function SectionLabel({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex items-center gap-4">
-      <span className="text-[#BB8588] text-xs uppercase tracking-[0.25em] font-semibold">
-        {children}
-      </span>
-      <div className="flex-1 h-px bg-[#D7CE93]" />
     </div>
   );
 }
