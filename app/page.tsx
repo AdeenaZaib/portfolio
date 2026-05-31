@@ -340,7 +340,7 @@ export default function Home() {
                     ["Previous", "IBA Community College Khairpur — A Levels (3As, 1B) | O Levels (7A*s, 2As)"],
                     ["Email", "adeenazaib42@gmail.com"],
                     ["GitHub", "github.com/AdeenaZaib"],
-                    ["LinkedIn", "linkedin.com/AdeenaZaib"],
+                    ["LinkedIn", "linkedin.com/in/adeena-zaib"],
                   ].map(([label, value]) => (
                     <div key={label} style={{ display: "flex", gap: "0.75rem" }}>
                       <span style={{ color: "#BB8588", fontSize: "0.8rem", fontWeight: 700, width: 76, flexShrink: 0, paddingTop: 2 }}>{label}</span>
@@ -505,7 +505,7 @@ export default function Home() {
                 {[
                   { label: "Email", href: "mailto:adeenazaib42@gmail.com" },
                   { label: "GitHub", href: "https://github.com/AdeenaZaib" },
-                  { label: "LinkedIn", href: "https://linkedin.com/in/AdeenaZaib" },
+                  { label: "LinkedIn", href: "https://www.linkedin.com/in/adeena-zaib-27435b247/" },
                 ].map(({ label, href }) => (
                   <a
                     key={label}
