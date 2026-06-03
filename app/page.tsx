@@ -17,7 +17,7 @@ const PROJECTS = [
     name: "tiramisu",
     desc: "Full-stack catering management platform with real-time dynamic pricing, event draft workflows, and digital invoicing.",
     tags: ["Next.js", "Spring Boot", "PostgreSQL"],
-    href: null,
+    href: "https://tiramisu-mu.vercel.app/",
     rotate: "rotate-1",
   },
   {
