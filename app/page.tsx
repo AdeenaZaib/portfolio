@@ -24,7 +24,7 @@ const PROJECTS = [
     name: "Automated Clinical Reporting Engine",
     desc: "PDF generation pipeline with custom pagination and dynamic HTML/CSS rendering for 30-page medical reports.",
     tags: ["JavaScript", "n8n", "PDF"],
-    href: null,
+    href: "https://github.com/AdeenaZaib/Ocular-AI",
     rotate: "rotate-0",
   },
   {
