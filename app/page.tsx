@@ -38,7 +38,7 @@ const PROJECTS = [
     name: "KLT Feature Tracking",
     desc: "GPU-accelerated KLT feature tracking for real-time computer vision using CUDA, OpenACC, and parallel optimization.",
     tags: ["CUDA", "OpenACC", "Computer Vision"],
-    href: null,
+    href: "https://github.com/AdeenaZaib/KLT-Feature-Tracking",
     rotate: "rotate-1",
   },
   {
