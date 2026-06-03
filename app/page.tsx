@@ -10,7 +10,7 @@ const PROJECTS = [
     name: "Ocular AI",
     desc: "AI-powered ocular disease detection using fundus images — glaucoma, diabetic retinopathy, myopia — built with ophthalmologists.",
     tags: ["Computer Vision", "AI", "Healthcare"],
-    href: null,
+    href: "https://github.com/AdeenaZaib/Ocular-AI",
     rotate: "-rotate-1",
   },
   {
@@ -24,7 +24,7 @@ const PROJECTS = [
     name: "Automated Clinical Reporting Engine",
     desc: "PDF generation pipeline with custom pagination and dynamic HTML/CSS rendering for 30-page medical reports.",
     tags: ["JavaScript", "n8n", "PDF"],
-    href: "https://github.com/AdeenaZaib/Ocular-AI",
+    href: null,
     rotate: "rotate-0",
   },
   {
